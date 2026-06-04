@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лаба 9</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: white;
+            color: black;
+        }
+
+        header {
+            background: none;
+            color: black;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: black;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: black;
+        }
+
+        .form-box {
+            background: none;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 5px;
+            margin-bottom: 12px;
+            border: 1px solid black;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            border: 1px solid black;
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background: none;
+            color: black;
+        }
+
+        button:hover {
+            background: #eee;
+        }
+
+        .clear-btn {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            background: none;
+            border-left: none;
+            padding: 5px 0;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .part-name {
+            font-weight: normal;
+        }
+
+        .price {
+            color: black;
+            font-weight: normal;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            background: none;
+            color: black;
+            font-size: 18px;
+        }
+
+        .total {
+            margin-top: 30px;
+            padding: 20px;
+            background: none;
+            border: 1px solid black;
+            text-align: center;
+            color: black;
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 25px;
+            color: black;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <p>Список трат на комплектующие для компьютера</p>
+</header>
+
+<div class="container">
+    <h2>Добавить комплектующее</h2>
+
+    <div class="form-box">
+        <form method="POST">
+            <input
+                type="text"
+                name="hardware_part"
+                placeholder="Название устройства"
+                required
+            >
+
+            <input
+                type="number"
+                name="price"
+                min="0"
+                max="999999999"
+                step="any"
+                placeholder="Стоимость в рублях"
+                required
+            >
+
+            <button type="submit">Добавить</button>
+        </form>
+
+        <form method="POST" action="/clear">
+            <button type="submit" class="clear-btn">Очистить</button>
+        </form>
+    </div>
+
+    <h2>Список трат</h2>
+
+    {% if items %}
+        {% for item in items %}
+            <div class="item">
+                <span class="part-name">{{ item.hardware_part }}</span>
+                <span class="price">{{ item.price }} руб.</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">Список пока пуст</div>
+    {% endif %}
+
+    <div class="total">
+        Общая сумма: {{ total_price }} руб.
+    </div>
+</div>
+
+</body>
+</html>
